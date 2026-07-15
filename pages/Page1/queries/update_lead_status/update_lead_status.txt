@@ -1,0 +1,5 @@
+UPDATE public.leads
+SET
+  status = '{{SelectStatusModal.selectedOptionValue}}',
+  status_atualizado_em = NOW()
+WHERE id = {{tblLeads.selectedRow.id}};

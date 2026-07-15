@@ -1,0 +1,16 @@
+SELECT *
+FROM public.leads
+WHERE
+  (
+    '{{InputSearch.text || ""}}' = ''
+    OR nome ILIKE '%' || '{{InputSearch.text || ""}}' || '%'
+    OR empresa ILIKE '%' || '{{InputSearch.text || ""}}' || '%'
+  )
+  AND
+  (
+    '{{SelectStatus.selectedOptionValue || ""}}' = ''
+    OR status = '{{SelectStatus.selectedOptionValue || ""}}'
+  )
+ORDER BY id
+LIMIT {{tblLeads.pageSize}}
+OFFSET {{(tblLeads.pageNo - 1) * tblLeads.pageSize}};

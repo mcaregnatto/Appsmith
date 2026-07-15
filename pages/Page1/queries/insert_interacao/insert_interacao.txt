@@ -1,0 +1,6 @@
+INSERT INTO public.historico_interacoes (lead_id, interacao, criado_em)
+VALUES (
+  {{tblLeads.selectedRow.id}},
+  '{{InputNovaInteracao.text}}',
+  NOW()
+);

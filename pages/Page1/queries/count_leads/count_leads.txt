@@ -1,0 +1,13 @@
+SELECT COUNT(*) AS total
+FROM public.leads
+WHERE
+  (
+    '{{InputSearch.text || ""}}' = ''
+    OR nome ILIKE '%' || '{{InputSearch.text || ""}}' || '%'
+    OR empresa ILIKE '%' || '{{InputSearch.text || ""}}' || '%'
+  )
+  AND
+  (
+    '{{SelectStatus.selectedOptionValue || ""}}' = ''
+    OR status = '{{SelectStatus.selectedOptionValue || ""}}'
+  );
